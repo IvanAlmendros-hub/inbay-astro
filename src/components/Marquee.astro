@@ -1,0 +1,31 @@
+---
+const ITEMS = [
+  'Pastelería Artesanal',
+  'Tetuán, Madrid',
+  'Obrador Diario',
+  '22 Años de Tradición',
+  'Encargos Personalizados',
+  'Tartas & Celebraciones',
+  'Bollería Fresca',
+  'Salados Artesanos',
+]
+const DOUBLED = [...ITEMS, ...ITEMS]
+---
+
+<div class="overflow-hidden py-3.5 border-y" style="background:#C4622D;border-color:rgba(212,120,74,0.3);">
+  <div class="flex whitespace-nowrap" style="animation:marqueeScroll 36s linear infinite;">
+    {DOUBLED.map((item, i) => (
+      <span class="inline-flex items-center">
+        <span class="font-label text-cream/90 text-[0.67rem] tracking-[0.24em] uppercase px-8">{item}</span>
+        <span class="text-cream/30 text-[0.5rem]" aria-hidden="true">◆</span>
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>

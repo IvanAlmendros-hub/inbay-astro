@@ -1,0 +1,342 @@
+[
+  {
+    "id": 7,
+    "nombre": "Tarta de Nata y Trufa",
+    "slug": "tarta-de-nata-y-trufa",
+    "tipo": "Tartas",
+    "precio": 14.99,
+    "descripcion": "Exquisita combinación de capas de bizcocho suave, nata montada y una rica trufa de chocolate. Perfecta para cualquier celebración, ofrece un equilibrio perfecto de sabores y texturas que deleitará a todos los amantes del dulce.",
+    "destacado": true,
+    "imagen": "/imagenesProductos/Tarta de Nata y Trufa.png"
+  },
+  {
+    "id": 9,
+    "nombre": "Tarta de Crema Sacher",
+    "slug": "tarta-de-crema-sacher",
+    "tipo": "Tartas",
+    "precio": 10.99,
+    "descripcion": "Crema de chocolate con un toque de mermelada de albaricoque, ideal para rellenar tartas, cupcakes o untar en crepes. Un clásico de la repostería vienesa con el sello artesanal de Inbay.",
+    "destacado": true,
+    "imagen": "/imagenesProductos/Tarta de crema sacher.png"
+  },
+  {
+    "id": 18,
+    "nombre": "Rosquillas",
+    "slug": "rosquillas",
+    "tipo": "Bollería",
+    "precio": 1.50,
+    "descripcion": "Dulces tradicionales elaborados con una masa esponjosa y aromatizada con ralladura de limón o naranja. Perfectas para acompañar el café o disfrutar como un delicioso tentempié.",
+    "destacado": true,
+    "imagen": "/imagenesProductos/Rosquillas.png"
+  },
+  {
+    "id": 25,
+    "nombre": "Pepito de Chocolate y Azúcar",
+    "slug": "pepito-de-chocolate-y-azucar",
+    "tipo": "Bollería",
+    "precio": 2.00,
+    "descripcion": "Delicioso bollo esponjoso relleno de chocolate y cubierto con azúcar glas. Perfecto para satisfacer tu antojo de dulce en cualquier momento del día.",
+    "destacado": true,
+    "imagen": "/imagenesProductos/Pepito de chocolate y azúcar.png"
+  },
+  {
+    "id": 28,
+    "nombre": "Palmeritas de Chocolate",
+    "slug": "palmeritas-de-chocolate",
+    "tipo": "Bollería",
+    "precio": 1.50,
+    "descripcion": "Nuestras Palmeritas de Chocolate son un delicioso capricho, elaboradas con una masa de hojaldre crujiente y bañadas en chocolate. Perfectas para acompañar tu café o como un dulce tentempié.",
+    "destacado": true,
+    "imagen": "/imagenesProductos/Palmeritas de chocolate.png"
+  },
+  {
+    "id": 34,
+    "nombre": "Mini Berlinesas",
+    "slug": "mini-berlinesas",
+    "tipo": "Bollería",
+    "precio": 1.50,
+    "descripcion": "Pequeñas delicias rellenas de crema o mermelada, espolvoreadas con azúcar glas. Suaves y esponjosas, perfectas para un dulce bocado en cualquier momento.",
+    "destacado": true,
+    "imagen": "/imagenesProductos/Mini berlinesas.png"
+  },
+  {
+    "id": 2,
+    "nombre": "Bandeja de Palmeritas de Chocolate",
+    "slug": "bandeja-de-palmeritas-de-chocolate",
+    "tipo": "Bollería",
+    "precio": 19.99,
+    "descripcion": "Una generosa bandeja con nuestras mejores palmeritas de chocolate, perfecta para compartir en reuniones o celebraciones familiares.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Bandeja de Palmeritas de Chocolate.png"
+  },
+  {
+    "id": 3,
+    "nombre": "Tarta de Manzana",
+    "slug": "tarta-de-manzana",
+    "tipo": "Tartas",
+    "precio": 19.99,
+    "descripcion": "Tarta exquisita elaborada con manzana fresca sobre una base crujiente y rellena de crema pastelera. Un clásico irresistible del obrador.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Tarta de manzana.png"
+  },
+  {
+    "id": 4,
+    "nombre": "Tartas Personalizadas",
+    "slug": "tartas-personalizadas",
+    "tipo": "Tartas",
+    "precio": 30.00,
+    "descripcion": "¿Tienes una celebración especial? Contacta con nosotros y encarga una tarta personalizada diseñada a tu medida, con el sabor y la decoración que imaginas.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Tartas Personalizadas.png"
+  },
+  {
+    "id": 5,
+    "nombre": "Tarta de Naranja",
+    "slug": "tarta-de-naranja",
+    "tipo": "Tartas",
+    "precio": 20.00,
+    "descripcion": "Fresca y deliciosa combinación de bizcocho esponjoso y suave crema de naranja. Ofrece un equilibrio perfecto entre dulzura y acidez, brindando una experiencia única y refrescante.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/tarta de naranja.png"
+  },
+  {
+    "id": 6,
+    "nombre": "Donuts",
+    "slug": "donuts",
+    "tipo": "Bollería",
+    "precio": 1.00,
+    "descripcion": "Irresistible delicia, suaves y esponjosos, con un glaseado dulce que los hace perfectos para cualquier momento del día. Ya sea para un desayuno rápido o un capricho a media tarde.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/donuts.png"
+  },
+  {
+    "id": 8,
+    "nombre": "Tarta de Bombón",
+    "slug": "tarta-de-bombon",
+    "tipo": "Tartas",
+    "precio": 14.38,
+    "descripcion": "Suave mezcla de crema de chocolate con avellanas, perfecta para untar en galletas, pan o disfrutar con una cuchara. Un capricho irresistible.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Tarta de Bombon.png"
+  },
+  {
+    "id": 10,
+    "nombre": "Croissants",
+    "slug": "croissants",
+    "tipo": "Bollería",
+    "precio": 1.50,
+    "descripcion": "Crujientes por fuera y suaves por dentro, nuestros croissants hechos a mano son el complemento perfecto para tu café de la mañana.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/croissants.png"
+  },
+  {
+    "id": 11,
+    "nombre": "Croissants de Chocolate",
+    "slug": "croissants-de-chocolate",
+    "tipo": "Bollería",
+    "precio": 1.50,
+    "descripcion": "Crujientes por fuera y suaves por dentro, rellenos de chocolate de calidad. El complemento perfecto para tu café.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/croissants de chocolate.png"
+  },
+  {
+    "id": 12,
+    "nombre": "Tarta de Frutas",
+    "slug": "tarta-de-frutas",
+    "tipo": "Tartas",
+    "precio": 15.00,
+    "descripcion": "Una deliciosa tarta de frutas frescas con una base de hojaldre crujiente y una capa de crema pastelera. Colorida, fresca y perfecta para cualquier ocasión.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Tarta de frutas.png"
+  },
+  {
+    "id": 13,
+    "nombre": "Napolitanas",
+    "slug": "napolitanas",
+    "tipo": "Bollería",
+    "precio": 1.75,
+    "descripcion": "Deliciosas napolitanas de hojaldre rellenas de chocolate o crema, perfectas para cualquier momento del día.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Napolitanas.png"
+  },
+  {
+    "id": 15,
+    "nombre": "Empanadillas",
+    "slug": "empanadillas",
+    "tipo": "Salados",
+    "precio": 1.75,
+    "descripcion": "Empanadillas crujientes rellenas de carne, verduras o atún, perfectas para un aperitivo sabroso.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Empanadillas.png"
+  },
+  {
+    "id": 16,
+    "nombre": "Empanada Grande",
+    "slug": "empanada-grande",
+    "tipo": "Salados",
+    "precio": 10.00,
+    "descripcion": "Delicioso plato tradicional con una masa crujiente y un generoso relleno de carne, verduras o atún. Perfecta para compartir o disfrutar como plato principal.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Empanada Grande.png"
+  },
+  {
+    "id": 19,
+    "nombre": "Baguette",
+    "slug": "baguette",
+    "tipo": "Panadería",
+    "precio": 1.50,
+    "descripcion": "Nuestra Baguette artesanal se hornea a la perfección para obtener una corteza crujiente y dorada, y una miga suave y aromática en su interior. El acompañamiento ideal.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Baguette.png"
+  },
+  {
+    "id": 20,
+    "nombre": "Masa Madre",
+    "slug": "masa-madre",
+    "tipo": "Panadería",
+    "precio": 3.00,
+    "descripcion": "El corazón de nuestra panadería. Elaborada con harina de alta calidad y fermentada durante horas, aporta a nuestros panes un sabor único y una textura incomparable.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Masa Madre.png"
+  },
+  {
+    "id": 21,
+    "nombre": "Chapata",
+    "slug": "chapata",
+    "tipo": "Panadería",
+    "precio": 2.20,
+    "descripcion": "Pan italiano tradicional conocido por su corteza crujiente y su miga alveolada. Perfecta para hacer deliciosos sándwiches o acompañar tus comidas favoritas.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Chapata.png"
+  },
+  {
+    "id": 22,
+    "nombre": "Candeal",
+    "slug": "candeal",
+    "tipo": "Panadería",
+    "precio": 2.50,
+    "descripcion": "Pan de Candeal tradicional con una textura densa y una corteza dorada y crujiente. Elaborado con harina de trigo de alta calidad siguiendo métodos artesanales.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Candeal.png"
+  },
+  {
+    "id": 23,
+    "nombre": "Gourmet",
+    "slug": "gourmet",
+    "tipo": "Panadería",
+    "precio": 4.00,
+    "descripcion": "Una obra maestra de la panadería artesanal. Elaborado con ingredientes seleccionados y siguiendo procesos tradicionales. Ideal para los paladares más exigentes.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Gourmet.png"
+  },
+  {
+    "id": 24,
+    "nombre": "Brioche",
+    "slug": "brioche",
+    "tipo": "Panadería",
+    "precio": 3.50,
+    "descripcion": "Pan dulce de origen francés conocido por su textura esponjosa y su sabor delicado. Elaborado con mantequilla y huevos frescos, perfecto para el desayuno.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Brioche.png"
+  },
+  {
+    "id": 26,
+    "nombre": "Rejitas de Queso Cabra y Setas",
+    "slug": "rejitas-de-queso-cabra-y-setas",
+    "tipo": "Salados",
+    "precio": 2.75,
+    "descripcion": "Delicia salada con una masa crujiente rellena de suave queso de cabra y setas frescas. Perfectas como aperitivo o para un bocado gourmet.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Rejitas de Queso Cabra y Setas.png"
+  },
+  {
+    "id": 27,
+    "nombre": "Empanada de Pollo con Bechamel",
+    "slug": "empanada-de-pollo-con-bechamel",
+    "tipo": "Salados",
+    "precio": 3.50,
+    "descripcion": "Masa dorada y crujiente con un sabroso relleno de pollo y una cremosa bechamel. Ideal para una comida reconfortante o para compartir en reuniones familiares.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Empanada de pollo con bechamel.png"
+  },
+  {
+    "id": 29,
+    "nombre": "Palmera de Chocolate",
+    "slug": "palmera-de-chocolate",
+    "tipo": "Bollería",
+    "precio": 2.00,
+    "descripcion": "Exquisito hojaldre crujiente bañado en una generosa capa de chocolate. Ideal para los amantes del dulce y perfecta para acompañar cualquier bebida caliente.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Palmera de chocolate.png"
+  },
+  {
+    "id": 30,
+    "nombre": "Palmera Glaseada",
+    "slug": "palmera-glaseada",
+    "tipo": "Bollería",
+    "precio": 1.80,
+    "descripcion": "Delicioso hojaldre crujiente cubierto con un suave glaseado dulce. Perfecta para disfrutar en cualquier momento del día.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Palmera glaseada.png"
+  },
+  {
+    "id": 31,
+    "nombre": "Caracolas",
+    "slug": "caracolas",
+    "tipo": "Bollería",
+    "precio": 2.20,
+    "descripcion": "Delicia de hojaldre en espiral, rellenas de pasas y crema pastelera. Suaves y crujientes, perfectas para acompañar tu café o té.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Caracolas.png"
+  },
+  {
+    "id": 32,
+    "nombre": "Mini Caracolas",
+    "slug": "mini-caracolas",
+    "tipo": "Bollería",
+    "precio": 1.00,
+    "descripcion": "Pequeñas delicias de hojaldre en espiral, rellenas de pasas y crema pastelera. Suaves y crujientes, perfectas para un bocado dulce en cualquier momento.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Mini caracolas.png"
+  },
+  {
+    "id": 33,
+    "nombre": "Mini Pizzas",
+    "slug": "mini-pizzas",
+    "tipo": "Salados",
+    "precio": 1.75,
+    "descripcion": "Deliciosas y perfectas para un aperitivo o merienda. Con una base crujiente y una combinación de salsa de tomate, queso y los mejores ingredientes.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Mini Pizzas.png"
+  },
+  {
+    "id": 35,
+    "nombre": "Mini Lacitos de Chocolate y Glaseados",
+    "slug": "mini-lacitos-de-chocolate-y-glaseados",
+    "tipo": "Bollería",
+    "precio": 1.25,
+    "descripcion": "Pequeñas delicias de hojaldre, bañadas en una capa de chocolate y glaseadas. Crujientes y dulces, perfectas para un capricho en cualquier momento.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Mini lacitos de chocolate y glaseados.png"
+  },
+  {
+    "id": 36,
+    "nombre": "Napolitana de Jamón y Queso",
+    "slug": "napolitana-de-jamon-y-queso",
+    "tipo": "Salados",
+    "precio": 2.50,
+    "descripcion": "Deliciosa combinación de jamón y queso envueltos en una masa de hojaldre crujiente. Perfecta para un aperitivo o una merienda salada.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Napolitana de Jamón y Queso.png"
+  },
+  {
+    "id": 1010,
+    "nombre": "Tarta de Chocolate",
+    "slug": "tarta-de-chocolate",
+    "tipo": "Tartas",
+    "precio": 20.00,
+    "descripcion": "Exquisita delicia para los amantes del chocolate. Con capas de bizcocho húmedo y un rico relleno de crema de chocolate, perfecta para cualquier celebración.",
+    "destacado": false,
+    "imagen": "/imagenesProductos/Tarta de chocolate.png"
+  }
+]

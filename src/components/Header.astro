@@ -1,0 +1,103 @@
+---
+const NAV = [
+  { label: 'Inicio',          href: '/' },
+  { label: 'Especialidades',  href: '/especialidades' },
+  { label: 'Nuestra historia',href: '/nosotros' },
+  { label: 'Visítanos',       href: '/visitanos' },
+]
+---
+
+<header id="site-header"
+        class="fixed top-3 left-3 right-3 md:top-4 md:left-4 md:right-4 z-50 rounded-2xl backdrop-blur-md transition-all duration-300"
+        style="background:#EDE5D0;"
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 border-b border-chocolate/[0.07]">
+    <div class="flex items-center justify-between h-16 md:h-[68px]">
+
+      <!-- Logo -->
+      <a href="/" aria-label="Pastelería Inbay — inicio" class="flex-shrink-0">
+        <img src="/imagenes/logoInbay4.png" alt="Pastelería Inbay"
+             class="h-8 md:h-10 w-auto hover:opacity-75 transition-opacity duration-200"
+             onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<span class=&quot;font-display text-chocolate text-xl font-semibold&quot;>Inbay</span>')" />
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-0.5">
+        {NAV.map(({ label, href }) => (
+          <li>
+            <a href={href}
+               class="font-body font-medium text-sm text-mocha hover:text-chocolate px-4 py-2.5 rounded-full hover:bg-chocolate/[0.06] transition-all duration-200 tracking-wide block">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Phone CTA + hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+34915722017"
+           class="hidden md:inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-light text-white font-body font-medium text-xs tracking-widest uppercase px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-[0_6px_20px_rgba(196,98,45,0.38)]">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+          Llámanos
+        </a>
+
+        <button id="nav-toggle" type="button"
+                class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-full hover:bg-chocolate/[0.07] transition-colors duration-200"
+                aria-expanded="false" aria-label="Abrir menú">
+          <span class="bar block w-5 h-[1.5px] bg-chocolate transition-all duration-300 origin-center"></span>
+          <span class="bar block w-5 h-[1.5px] bg-chocolate transition-all duration-200"></span>
+          <span class="bar block w-5 h-[1.5px] bg-chocolate transition-all duration-300 origin-center"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden overflow-hidden transition-all duration-300 max-h-0 opacity-0">
+      <div class="pb-4">
+        <ul class="bg-white/90 backdrop-blur-md border border-chocolate/[0.08] rounded-2xl p-2.5 flex flex-col gap-0.5">
+          {NAV.map(({ label, href }) => (
+            <li>
+              <a href={href}
+                 class="block font-body font-medium text-sm text-chocolate px-4 py-3 rounded-xl hover:bg-chocolate/[0.05] transition-colors duration-200">
+                {label}
+              </a>
+            </li>
+          ))}
+          <li class="pt-1.5 mt-1 border-t border-chocolate/[0.08]">
+            <a href="tel:+34915722017"
+               class="flex items-center justify-center gap-2 bg-terracotta text-white font-body font-medium text-sm px-4 py-3 rounded-xl">
+              Llamar: 915 72 20 17
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header     = document.getElementById('site-header')!
+  const toggle     = document.getElementById('nav-toggle')!
+  const mobileMenu = document.getElementById('mobile-menu')!
+  const bars       = toggle.querySelectorAll<HTMLElement>('.bar')
+  let menuOpen = false
+
+  /* Drop-shadow on scroll — respects rounded corners */
+  window.addEventListener('scroll', () => {
+    header.style.filter = window.scrollY > 20
+      ? 'drop-shadow(0 4px 18px rgba(44,24,16,0.13))'
+      : 'none'
+  }, { passive: true })
+
+  /* Mobile toggle */
+  toggle.addEventListener('click', () => {
+    menuOpen = !menuOpen
+    toggle.setAttribute('aria-expanded', String(menuOpen))
+    mobileMenu.style.maxHeight = menuOpen ? '320px' : '0'
+    mobileMenu.style.opacity   = menuOpen ? '1'     : '0'
+    bars[0].style.transform = menuOpen ? 'rotate(45deg) translateY(3px)'  : 'none'
+    bars[1].style.opacity   = menuOpen ? '0' : '1'
+    bars[2].style.transform = menuOpen ? 'rotate(-45deg) translateY(-3px)' : 'none'
+  })
+</script>

@@ -1,0 +1,28 @@
+[build]
+  command   = "npm run build"
+  publish   = "dist"
+
+[[redirects]]
+  from   = "/default.aspx"
+  to     = "/"
+  status = 301
+
+[[redirects]]
+  from   = "/Paginas/Productos.aspx"
+  to     = "/especialidades"
+  status = 301
+
+[[redirects]]
+  from   = "/Paginas/Nosotros.aspx"
+  to     = "/nosotros"
+  status = 301
+
+[[redirects]]
+  from   = "/Paginas/Contacto.aspx"
+  to     = "/visitanos"
+  status = 301
+
+[[redirects]]
+  from   = "/Paginas/ResultadosBusqueda.aspx"
+  to     = "/buscar"
+  status = 301

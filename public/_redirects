@@ -1,0 +1,6 @@
+# Legacy ASP.NET URL → Astro redirects
+/default.aspx                           /                   301
+/Paginas/Productos.aspx                 /especialidades     301
+/Paginas/Nosotros.aspx                  /nosotros           301
+/Paginas/Contacto.aspx                  /visitanos          301
+/Paginas/ResultadosBusqueda.aspx        /buscar             301
