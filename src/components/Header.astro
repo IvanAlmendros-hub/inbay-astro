@@ -1,20 +1,35 @@
 ---
-const NAV = [
-  { label: 'Inicio',          href: '/' },
-  { label: 'Especialidades',  href: '/especialidades' },
-  { label: 'Nuestra historia',href: '/nosotros' },
-  { label: 'Visítanos',       href: '/visitanos' },
-]
+import { getLangFromUrl, useTranslations } from '../i18n'
+import { getAlternateUrl } from '../i18n/routes'
+
+const lang = getLangFromUrl(Astro.url)
+const t    = useTranslations(lang)
+
+const NAV = lang === 'en'
+  ? [
+      { label: t('nav.home'),        href: '/en/' },
+      { label: t('nav.specialties'), href: '/en/specialties' },
+      { label: t('nav.about'),       href: '/en/about' },
+      { label: t('nav.visit'),       href: '/en/visit-us' },
+    ]
+  : [
+      { label: t('nav.home'),        href: '/' },
+      { label: t('nav.specialties'), href: '/especialidades' },
+      { label: t('nav.about'),       href: '/nosotros' },
+      { label: t('nav.visit'),       href: '/visitanos' },
+    ]
+
+const altHref = getAlternateUrl(Astro.url.pathname, lang === 'en' ? 'es' : 'en')
 ---
 
 <header id="site-header"
-        class="fixed top-3 left-3 right-3 md:top-4 md:left-4 md:right-4 z-50 rounded-2xl backdrop-blur-md transition-all duration-300"
-        style="background:#EDE5D0;"
+        class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-transform duration-300 will-change-transform"
+        style="background:#EDE5D0;">
   <nav class="max-w-7xl mx-auto px-6 md:px-10 border-b border-chocolate/[0.07]">
-    <div class="flex items-center justify-between h-16 md:h-[68px]">
+    <div class="flex items-center justify-between py-3">
 
       <!-- Logo -->
-      <a href="/" aria-label="Pastelería Inbay — inicio" class="flex-shrink-0">
+      <a href={lang === 'en' ? '/en/' : '/'} aria-label="Pastelería Inbay — inicio" class="flex-shrink-0">
         <img src="/imagenes/logoInbay4.png" alt="Pastelería Inbay"
              class="h-8 md:h-10 w-auto hover:opacity-75 transition-opacity duration-200"
              onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<span class=&quot;font-display text-chocolate text-xl font-semibold&quot;>Inbay</span>')" />
@@ -32,16 +47,24 @@ const NAV = [
         ))}
       </ul>
 
-      <!-- Phone CTA + hamburger -->
-      <div class="flex items-center gap-3">
+      <!-- Right: lang switcher + phone CTA + hamburger -->
+      <div class="flex items-center gap-2">
+        <!-- Language switcher -->
+        <a href={altHref}
+           class="hidden md:inline-flex font-label text-[0.65rem] tracking-[0.18em] uppercase text-mocha/60 hover:text-chocolate border border-chocolate/[0.15] hover:border-chocolate/[0.35] px-3 py-1.5 rounded-full transition-all duration-200">
+          {t('lang.switch')}
+        </a>
+
+        <!-- Phone CTA -->
         <a href="tel:+34915722017"
            class="hidden md:inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-light text-white font-body font-medium text-xs tracking-widest uppercase px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-[0_6px_20px_rgba(196,98,45,0.38)]">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
             <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
           </svg>
-          Llámanos
+          {t('header.call')}
         </a>
 
+        <!-- Hamburger -->
         <button id="nav-toggle" type="button"
                 class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-full hover:bg-chocolate/[0.07] transition-colors duration-200"
                 aria-expanded="false" aria-label="Abrir menú">
@@ -64,6 +87,12 @@ const NAV = [
               </a>
             </li>
           ))}
+          <li>
+            <a href={altHref}
+               class="block font-label text-[0.65rem] tracking-[0.18em] uppercase text-mocha/60 px-4 py-2.5 rounded-xl hover:bg-chocolate/[0.05] transition-colors duration-200">
+              {t('lang.switch')} — {lang === 'en' ? 'Español' : 'English'}
+            </a>
+          </li>
           <li class="pt-1.5 mt-1 border-t border-chocolate/[0.08]">
             <a href="tel:+34915722017"
                class="flex items-center justify-center gap-2 bg-terracotta text-white font-body font-medium text-sm px-4 py-3 rounded-xl">
@@ -82,12 +111,25 @@ const NAV = [
   const mobileMenu = document.getElementById('mobile-menu')!
   const bars       = toggle.querySelectorAll<HTMLElement>('.bar')
   let menuOpen = false
+  let lastY    = 0
 
-  /* Drop-shadow on scroll — respects rounded corners */
+  /* Drop-shadow on scroll + hide-on-scroll */
   window.addEventListener('scroll', () => {
-    header.style.filter = window.scrollY > 20
+    const y = window.scrollY
+
+    header.style.filter = y > 20
       ? 'drop-shadow(0 4px 18px rgba(44,24,16,0.13))'
       : 'none'
+
+    if (!menuOpen) {
+      if (y > lastY && y > 100) {
+        header.classList.add('-translate-y-full')
+      } else {
+        header.classList.remove('-translate-y-full')
+      }
+    }
+
+    lastY = y
   }, { passive: true })
 
   /* Mobile toggle */
@@ -99,5 +141,9 @@ const NAV = [
     bars[0].style.transform = menuOpen ? 'rotate(45deg) translateY(3px)'  : 'none'
     bars[1].style.opacity   = menuOpen ? '0' : '1'
     bars[2].style.transform = menuOpen ? 'rotate(-45deg) translateY(-3px)' : 'none'
+
+    if (menuOpen) {
+      header.classList.remove('-translate-y-full')
+    }
   })
 </script>

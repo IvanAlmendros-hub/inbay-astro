@@ -1,21 +1,16 @@
 ---
+import { getLangFromUrl, useTranslations } from '../i18n'
+
+const lang = getLangFromUrl(Astro.url)
+const t    = useTranslations(lang)
+
 const ORDER_TYPES = [
-  {
-    icon: '◎',
-    title: 'Tartas de cumpleaños',
-    text: 'Con la decoración, sabor y tamaño que necesitas para que el día sea especial.',
-  },
-  {
-    icon: '◈',
-    title: 'Surtidos para eventos',
-    text: 'Bollería, salados y dulces variados listos para reuniones de empresa o celebraciones familiares.',
-  },
-  {
-    icon: '◉',
-    title: 'Mesas dulces',
-    text: 'Combinaciones pensadas para bodas, comuniones y eventos donde el detalle importa.',
-  },
+  { icon: '◎', title: t('orders.type1.title'), text: t('orders.type1.text') },
+  { icon: '◈', title: t('orders.type2.title'), text: t('orders.type2.text') },
+  { icon: '◉', title: t('orders.type3.title'), text: t('orders.type3.text') },
 ]
+
+const visitHref = lang === 'en' ? '/en/visit-us' : '/visitanos'
 ---
 
 <section class="py-24 md:py-32 px-6 md:px-10"
@@ -23,24 +18,24 @@ const ORDER_TYPES = [
   <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
 
     <div class="reveal-left">
-      <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-5">Encargos especiales</p>
+      <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-5">{t('orders.tag')}</p>
       <h2 class="font-display text-chocolate leading-[0.93] mb-7"
           style="font-size:clamp(2.5rem,4.2vw,4.8rem);">
-        ¿No encuentras<br />lo que buscas?<br />
-        <em class="text-terracotta italic">Lo preparamos<br />para ti.</em>
+        {t('orders.h2.line1')}<br />
+        {t('orders.h2.line2')}<br />
+        <em class="text-terracotta italic">{t('orders.h2.em1')}<br />{t('orders.h2.em2')}</em>
       </h2>
       <p class="text-mocha text-[1.06rem] leading-relaxed mb-10 max-w-md font-light">
-        Trabajamos encargos personalizados: tartas de cumpleaños, surtidos para eventos y
-        mesas dulces adaptadas a tu celebración. Cuéntanos qué necesitas y lo organizamos juntos.
+        {t('orders.body')}
       </p>
       <div class="flex flex-col sm:flex-row gap-3">
-        <a href="/visitanos"
+        <a href={visitHref}
            class="inline-flex justify-center items-center bg-chocolate text-cream font-body font-medium text-sm tracking-wide px-8 py-4 rounded-full hover:shadow-[0_16px_40px_rgba(44,24,16,0.28)] transition-all duration-300">
-          Consultar encargo
+          {t('orders.cta1')}
         </a>
         <a href="tel:+34915722017"
            class="inline-flex justify-center items-center border border-chocolate/30 text-chocolate font-body font-medium text-sm tracking-wide px-8 py-4 rounded-full hover:bg-chocolate/[0.05] hover:border-chocolate/50 transition-all duration-300">
-          Llamar ahora
+          {t('orders.cta2')}
         </a>
       </div>
     </div>

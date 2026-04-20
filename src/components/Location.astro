@@ -1,24 +1,24 @@
 ---
+import { getLangFromUrl, useTranslations } from '../i18n'
+
+const lang = getLangFromUrl(Astro.url)
+const t    = useTranslations(lang)
+
 const CONTACT_CARDS = [
   {
-    label: 'Dirección',
-    content: 'Calle Capitán Blanco Argibay, 43\nTetuán, 28029 Madrid',
-    action: { text: 'Cómo llegar →', href: 'https://maps.app.goo.gl/GMDvFgaLnnw97igS6', external: true },
+    label:   t('location.card1.label'),
+    content: t('location.card1.content'),
+    action:  { text: t('cta.dir-arrow'), href: 'https://maps.app.goo.gl/GMDvFgaLnnw97igS6', external: true },
   },
   {
-    label: 'Horario',
-    content: 'Lunes a viernes\n8:30 – 14:30 y 17:00 – 20:00\n\nSábado y domingo\n8:30 – 14:40',
-    action: null,
+    label:   t('location.card2.label'),
+    content: t('location.card2.content'),
+    action:  null,
   },
   {
-    label: 'Teléfono',
-    content: '+34 915 72 20 17',
-    action: { text: 'Llamar →', href: 'tel:+34915722017', external: false },
-  },
-  {
-    label: 'Correo',
-    content: 'pasteleriainbay@gmail.com',
-    action: { text: 'Enviar correo →', href: 'mailto:pasteleriainbay@gmail.com', external: false },
+    label:   t('location.card3.label'),
+    content: t('location.card3.content'),
+    action:  { text: t('cta.call-arrow'), href: 'tel:+34915722017', external: false },
   },
 ]
 ---
@@ -26,10 +26,10 @@ const CONTACT_CARDS = [
 <section class="py-24 md:py-32 px-6 md:px-10 max-w-7xl mx-auto">
 
   <div class="mb-14 reveal">
-    <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-4">Visítanos</p>
+    <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-4">{t('location.tag')}</p>
     <h2 class="font-display text-chocolate leading-[0.93]" style="font-size:clamp(2.4rem,4vw,4.5rem);">
-      Estamos en el corazón<br />
-      <em class="italic">de Tetuán, esperándote</em>
+      {t('location.h2.line1')}<br />
+      <em class="italic">{t('location.h2.line2')}</em>
     </h2>
   </div>
 
@@ -66,7 +66,7 @@ const CONTACT_CARDS = [
     </iframe>
   </div>
 
-  <!-- Store photo (945×591 ≈ 16:10 — contain so full photo shows) -->
+  <!-- Store photo -->
   <div class="rounded-3xl overflow-hidden reveal w-full"
        style="aspect-ratio:945/591;background:linear-gradient(to right,#e8c9a0,#c49060);">
     <img src="/imagenes/tarjeta tienda.jpg"
@@ -77,10 +77,10 @@ const CONTACT_CARDS = [
 
   <!-- Social links -->
   <div class="mt-10 flex flex-wrap gap-4 items-center reveal">
-    <p class="font-label text-mocha/60 text-[0.65rem] tracking-[0.2em] uppercase">Síguenos:</p>
+    <p class="font-label text-mocha/60 text-[0.65rem] tracking-[0.2em] uppercase">{t('location.follow')}</p>
     {[
-      { label: 'Instagram', href: 'https://www.instagram.com/pasteleriainbay/' },
-      { label: 'Facebook', href: 'https://www.facebook.com/pasteleriainbay/?locale=es_ES' },
+      { label: 'Instagram',   href: 'https://www.instagram.com/pasteleriainbay/' },
+      { label: 'Facebook',    href: 'https://www.facebook.com/pasteleriainbay/?locale=es_ES' },
       { label: 'Google Maps', href: 'https://g.co/kgs/eR36i2S' },
     ].map(({ label, href }) => (
       <a href={href}

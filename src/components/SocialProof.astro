@@ -1,24 +1,29 @@
 ---
+import { getLangFromUrl, useTranslations } from '../i18n'
+
+const lang = getLangFromUrl(Astro.url)
+const t    = useTranslations(lang)
+
 const LINKS = [
   {
     platform: 'Google Maps',
     badge: '★ 4.8',
-    description: 'Consulta la ubicación de la tienda, cómo llegar y las experiencias de quienes ya nos visitan.',
-    cta: 'Ver ubicación y reseñas',
+    description: t('social.link1.desc'),
+    cta: t('social.link1.cta'),
     href: 'https://g.co/kgs/eR36i2S',
   },
   {
     platform: 'Instagram',
     badge: '@pasteleriainbay',
-    description: 'Especialidades, novedades del obrador y momentos cotidianos de la tienda en imágenes.',
-    cta: 'Ir a Instagram',
+    description: t('social.link2.desc'),
+    cta: t('social.link2.cta'),
     href: 'https://www.instagram.com/pasteleriainbay/',
   },
   {
     platform: 'Facebook',
     badge: 'Pastelería Inbay',
-    description: 'Información actualizada y contacto con nuestra comunidad de clientes habituales.',
-    cta: 'Ir a Facebook',
+    description: t('social.link3.desc'),
+    cta: t('social.link3.cta'),
     href: 'https://www.facebook.com/pasteleriainbay/?locale=es_ES',
   },
 ]
@@ -28,19 +33,18 @@ const LINKS = [
 
   <div class="grid md:grid-cols-2 gap-12 items-end mb-16">
     <div class="reveal">
-      <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-4">Confianza local</p>
+      <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-4">{t('social.tag')}</p>
       <h2 class="font-display text-chocolate leading-[0.93]" style="font-size:clamp(2.4rem,4vw,4.2rem);">
-        Descubre cómo nos<br />
-        <em class="italic">encuentran</em> los vecinos
+        {t('social.h2.line1')}<br />
+        <em class="italic">{t('social.h2.line2')}</em>
       </h2>
     </div>
     <blockquote class="reveal border-l-2 border-terracotta pl-7 py-2">
       <p class="font-display text-chocolate text-xl md:text-2xl leading-snug italic mb-3">
-        "No inventamos testimonios: preferimos que nos conozcas
-        a través de nuestra presencia real en el barrio."
+        {t('social.quote')}
       </p>
       <cite class="font-label text-mocha/60 text-[0.65rem] tracking-wide uppercase not-italic">
-        — Pastelería Inbay, Tetuán
+        {t('social.cite')}
       </cite>
     </blockquote>
   </div>

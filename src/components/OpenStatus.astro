@@ -1,0 +1,65 @@
+---
+const { class: cls = '' } = Astro.props as { class?: string }
+---
+<span data-open-status class={`font-label text-[0.62rem] tracking-[0.15em] uppercase ${cls}`}>
+  <!-- filled by client script -->
+</span>
+
+<script>
+  function getOpenStatus(isEn: boolean) {
+    const now  = new Date()
+    const day  = now.getDay()   // 0=Sun … 6=Sat
+    const t    = now.getHours() * 60 + now.getMinutes()
+
+    const T830  = 8*60+30, T1430 = 14*60+30, T1440 = 14*60+40
+    const T1700 = 17*60,   T2000 = 20*60
+
+    const DAYS_ES = ['dom','lun','mar','mié','jue','vie','sáb']
+    const DAYS_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+
+    let text = ''
+    let isOpen = false
+
+    if (day >= 1 && day <= 5) {
+      if (t >= T830 && t < T1430) {
+        isOpen = true
+        text = isEn ? 'Open · closes 14:30' : 'Abierto · cierra 14:30'
+      } else if (t >= T1700 && t < T2000) {
+        isOpen = true
+        text = isEn ? 'Open · closes 20:00' : 'Abierto · cierra 20:00'
+      } else if (t >= T1430 && t < T1700) {
+        text = isEn ? 'Closed · opens 17:00' : 'Cerrado · abre 17:00'
+      } else if (t >= T2000) {
+        const nextDay = (DAYS_EN[(day % 7) + 1] ?? 'Mon')
+        const nextDayEs = (DAYS_ES[(day % 7) + 1] ?? 'lun')
+        text = isEn
+          ? `Closed · opens ${day === 5 ? 'Sat' : nextDay} 8:30`
+          : `Cerrado · abre ${day === 5 ? 'sáb' : nextDayEs} 8:30`
+      } else {
+        text = isEn ? 'Closed · opens 8:30' : 'Cerrado · abre 8:30'
+      }
+    } else {
+      if (t >= T830 && t < T1440) {
+        isOpen = true
+        text = isEn ? 'Open · closes 14:40' : 'Abierto · cierra 14:40'
+      } else if (t < T830) {
+        text = isEn ? 'Closed · opens 8:30' : 'Cerrado · abre 8:30'
+      } else if (day === 6) {
+        text = isEn ? 'Closed · opens Sun 8:30' : 'Cerrado · abre dom 8:30'
+      } else {
+        text = isEn ? 'Closed · opens Mon 8:30' : 'Cerrado · abre lun 8:30'
+      }
+    }
+
+    return { text, isOpen }
+  }
+
+  const isEn = window.location.pathname.startsWith('/en/')
+
+  document.querySelectorAll<HTMLElement>('[data-open-status]').forEach(el => {
+    const { text, isOpen } = getOpenStatus(isEn)
+    el.textContent = text
+    el.style.color = isOpen ? '#16a34a' : ''
+    if (!isOpen) el.style.opacity = '0.55'
+  })
+</script>

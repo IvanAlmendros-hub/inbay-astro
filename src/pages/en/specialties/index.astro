@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import VisitCTA from '../../../components/VisitCTA.astro'
+import productosRaw from '../../../data/productos.json'
+
+interface Producto {
+  id: number
+  nombre: string
+  slug: string
+  tipo: string
+  precio: number
+  descripcion: string
+  destacado: boolean
+  imagen: string | null
+}
+
+const all = productosRaw as Producto[]
+const TIPOS = ['Tartas', 'Bollería', 'Panadería', 'Salados']
+const TYPE_EN: Record<string, string> = {
+  Tartas: 'Cakes', Bollería: 'Pastries', Panadería: 'Bread', Salados: 'Savoury',
+}
+
+const gradients: Record<string, string> = {
+  Tartas:    'linear-gradient(160deg,#f5e8d0 0%,#d4a870 48%,#8b5a30 100%)',
+  Bollería:  'linear-gradient(160deg,#fde8c0 0%,#e8b870 48%,#c49040 100%)',
+  Panadería: 'linear-gradient(160deg,#f5e8d0 0%,#d4a870 48%,#9c7840 100%)',
+  Salados:   'linear-gradient(160deg,#e8d5b0 0%,#c4a060 48%,#8c6830 100%)',
+}
+---
+
+<BaseLayout
+  title="Artisan Specialties | Pastelería Inbay, Tetuán Madrid"
+  description="Handmade cakes, fresh pastries, bread and savoury bites crafted daily at Pastelería Inbay in Tetuán, Madrid. Explore our full range."
+>
+  <!-- Hero -->
+  <section class="bg-chocolate pt-16 pb-24 px-6 md:px-10">
+    <div class="max-w-7xl mx-auto">
+      <p class="font-label text-terracotta text-[0.67rem] tracking-[0.28em] uppercase mb-6">Our bakery · Tetuán, Madrid</p>
+      <h1 class="font-display text-cream leading-[0.92]" style="font-size:clamp(3rem,6vw,7rem);">
+        Artisan<br />
+        <em class="text-rose-dust italic">specialties.</em>
+      </h1>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="py-20 px-6 md:px-10 max-w-7xl mx-auto">
+
+    <!-- Category filter pills -->
+    <div class="flex flex-wrap gap-2 mb-12" id="filter-pills">
+      <button data-cat="all"
+              class="pill font-body font-medium text-sm px-4 py-2 rounded-full border transition-all duration-200 bg-chocolate text-cream border-chocolate">
+        All
+      </button>
+      {TIPOS.map(t => (
+        <button data-cat={t}
+                class="pill font-body font-medium text-sm px-4 py-2 rounded-full border transition-all duration-200 bg-transparent text-mocha border-mocha/30 hover:border-mocha/60 hover:bg-chocolate/[0.04]">
+          {TYPE_EN[t]}
+        </button>
+      ))}
+    </div>
+
+    <!-- Product grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="product-grid">
+      {all.map(p => (
+        <a href={`/en/specialties/${p.slug}`}
+           data-tipo={p.tipo}
+           class="product-card group relative overflow-hidden rounded-3xl cursor-pointer h-[320px] block">
+          <div class="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]"
+               style={`background:${gradients[p.tipo] ?? gradients.Tartas}`}>
+            {p.imagen && (
+              <img src={p.imagen}
+                   alt={p.nombre}
+                   class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                   onerror="this.style.opacity='0'" />
+            )}
+          </div>
+          <div class="absolute inset-0 pointer-events-none"
+               style="background:linear-gradient(to top,rgba(44,24,16,0.75) 0%,rgba(44,24,16,0.1) 55%,transparent 100%);" />
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <span class="inline-flex items-center font-label text-cream text-[0.58rem] tracking-[0.2em] uppercase bg-terracotta/90 px-2.5 py-1 rounded-full mb-2">
+              {TYPE_EN[p.tipo] ?? p.tipo}
+            </span>
+            <h2 class="font-display text-cream leading-tight text-lg mb-1">{p.nombre}</h2>
+            <span class="font-display text-amber/80 text-sm">
+              {p.precio.toLocaleString('es-ES',{style:'currency',currency:'EUR'})}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <p id="no-results" class="hidden text-center font-body text-mocha/60 text-sm py-16">
+      No products in this category.
+    </p>
+  </section>
+
+  <VisitCTA />
+</BaseLayout>
+
+<script>
+  const pills   = document.querySelectorAll<HTMLButtonElement>('.pill')
+  const cards   = document.querySelectorAll<HTMLElement>('.product-card')
+  const noRes   = document.getElementById('no-results')!
+
+  function filter(cat: string) {
+    let visible = 0
+    cards.forEach(card => {
+      const match = cat === 'all' || card.dataset.tipo === cat
+      card.style.display = match ? '' : 'none'
+      if (match) visible++
+    })
+    noRes.classList.toggle('hidden', visible > 0)
+    pills.forEach(p => {
+      const active = p.dataset.cat === cat
+      p.classList.toggle('bg-chocolate', active)
+      p.classList.toggle('text-cream', active)
+      p.classList.toggle('border-chocolate', active)
+      p.classList.toggle('bg-transparent', !active)
+      p.classList.toggle('text-mocha', !active)
+    })
+    const url = new URL(window.location.href)
+    if (cat === 'all') url.searchParams.delete('cat')
+    else url.searchParams.set('cat', cat)
+    history.replaceState(null, '', url.toString())
+  }
+
+  pills.forEach(p => p.addEventListener('click', () => filter(p.dataset.cat!)))
+
+  const initCat = new URL(window.location.href).searchParams.get('cat') ?? 'all'
+  filter(initCat)
+</script>

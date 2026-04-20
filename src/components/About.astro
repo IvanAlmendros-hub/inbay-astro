@@ -1,33 +1,22 @@
 ---
+import { getLangFromUrl, useTranslations } from '../i18n'
+
+const lang = getLangFromUrl(Astro.url)
+const t    = useTranslations(lang)
+
 const PILLARS = [
-  {
-    title: 'Calidad sin compromiso',
-    text: 'Seleccionamos cada ingrediente cuidadosamente, desde la harina hasta el chocolate, para que el resultado final hable por sí solo.',
-  },
-  {
-    title: 'Creatividad constante',
-    text: 'Macarons de temporada, combinaciones originales y propuestas que sorprenden. Nos encanta experimentar con nuevos sabores y técnicas.',
-  },
-  {
-    title: 'Raíces en la tradición',
-    text: 'Las palmeritas de chocolate y las tartas de nata siguen siendo pilares irrenunciables de nuestro obrador.',
-  },
+  { title: t('about.p1.title'), text: t('about.p1.text') },
+  { title: t('about.p2.title'), text: t('about.p2.text') },
+  { title: t('about.p3.title'), text: t('about.p3.text') },
 ]
 
 const COMMITMENTS = [
-  {
-    title: 'Producto fresco cada día',
-    text: 'El obrador trabaja a diario para que lo que llegue a tu mesa haya sido elaborado con mimo esa misma mañana.',
-  },
-  {
-    title: 'Encargos con personalidad',
-    text: 'Desde una tarta de cumpleaños hasta un surtido para empresa: trabajamos contigo para que cada encargo tenga el detalle que buscas.',
-  },
-  {
-    title: 'Presencia en el barrio',
-    text: 'Somos parte de Tetuán. Conocemos a nuestros clientes y procuramos que cada visita valga la pena.',
-  },
+  { title: t('about.c1.title'), text: t('about.c1.text') },
+  { title: t('about.c2.title'), text: t('about.c2.text') },
+  { title: t('about.c3.title'), text: t('about.c3.text') },
 ]
+
+const historyHref = lang === 'en' ? '/en/about' : '/nosotros'
 ---
 
 <section class="bg-chocolate overflow-hidden">
@@ -37,7 +26,7 @@ const COMMITMENTS = [
     <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-28">
 
       <div class="reveal-left">
-        <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-6">El principio</p>
+        <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-6">{t('about.tag1')}</p>
         <div class="relative">
           <span aria-hidden="true"
                 class="absolute font-display font-bold select-none pointer-events-none leading-none"
@@ -46,31 +35,25 @@ const COMMITMENTS = [
           </span>
           <h2 class="relative font-display text-cream leading-[0.92] mb-8"
               style="font-size:clamp(2.6rem,4.5vw,5.2rem);">
-            Inma e Inés:<br />
-            <em class="text-rose-dust italic">dos nombres,</em><br />
-            una pasión.
+            {t('about.h2.line1')}<br />
+            <em class="text-rose-dust italic">{t('about.h2.em')}</em><br />
+            {t('about.h2.line3')}
           </h2>
         </div>
         <p class="text-white/50 text-[1.06rem] leading-relaxed mb-5 font-light max-w-[420px]">
-          Inbay nace del nombre de sus fundadoras:
-          <strong class="text-white/75 font-medium">In</strong>ma e
-          <strong class="text-white/75 font-medium">In</strong>és. Hace más de 22 años decidieron
-          convertir su amor por la repostería en algo real, abriendo una pequeña pastelería en
-          el barrio de Tetuán.
+          {t('about.body1')}
         </p>
         <p class="text-white/40 text-[1.06rem] leading-relaxed font-light max-w-[420px]">
-          Lo que empezó con recetas de familia se fue convirtiendo en una pastelería con identidad
-          propia: un sitio donde el producto siempre está recién hecho y el trato nunca pierde la
-          cercanía del primer día.
+          {t('about.body2')}
         </p>
-        <a href="/nosotros"
+        <a href={historyHref}
            class="inline-flex items-center gap-2 font-label text-terracotta hover:text-terracotta-light text-[0.65rem] tracking-[0.2em] uppercase transition-colors duration-200 mt-8 group">
-          Conoce nuestra historia
+          {t('about.history-link')}
           <span class="group-hover:translate-x-1 transition-transform duration-200">→</span>
         </a>
       </div>
 
-      <!-- Image (945×591 ≈ 16:10 — contain so nothing is cropped) -->
+      <!-- Image -->
       <div class="reveal-right">
         <div class="relative rounded-3xl overflow-hidden w-full"
              style="aspect-ratio:945/591;background:linear-gradient(160deg,#e8c9a0 0%,#c49060 40%,#7a4830 100%);">
@@ -82,7 +65,7 @@ const COMMITMENTS = [
         <div class="relative -mt-8 ml-6 bg-terracotta rounded-2xl px-7 py-6 max-w-sm shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
              style="z-index:10;">
           <p class="font-display text-cream text-2xl leading-tight italic">
-            "Un obrador que forma parte del barrio."
+            {t('about.quote')}
           </p>
         </div>
       </div>
@@ -91,9 +74,9 @@ const COMMITMENTS = [
     <!-- Philosophy pillars -->
     <div class="mb-28">
       <div class="mb-10 reveal">
-        <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-3">Nuestra filosofía</p>
+        <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-3">{t('about.phil.tag')}</p>
         <h2 class="font-display text-cream leading-[0.93]" style="font-size:clamp(2rem,3.2vw,3.4rem);">
-          Calidad, creatividad<br />y tradición
+          {t('about.phil.h2.line1')}<br />{t('about.phil.h2.line2')}
         </h2>
       </div>
       <div class="grid md:grid-cols-3 gap-4">
@@ -110,15 +93,13 @@ const COMMITMENTS = [
     <!-- Commitments -->
     <div class="grid lg:grid-cols-2 gap-14 items-center">
       <div class="reveal-left">
-        <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-4">Nuestro compromiso</p>
+        <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-4">{t('about.commit.tag')}</p>
         <h2 class="font-display text-cream leading-[0.93] mb-6" style="font-size:clamp(2rem,3.2vw,3.4rem);">
-          Más que una pastelería,<br />
-          <em class="text-rose-dust italic">una parte del barrio</em>
+          {t('about.commit.h2.line1')}<br />
+          <em class="text-rose-dust italic">{t('about.commit.h2.em')}</em>
         </h2>
         <p class="text-white/45 text-[1.06rem] leading-relaxed font-light">
-          Sabemos que detrás de cada encargo hay una ocasión especial. Nos sentimos honradas de
-          formar parte de cumpleaños, reuniones y celebraciones que nuestros clientes recuerdan
-          con cariño. Nuestro objetivo no es solo satisfacer, sino superar lo que esperan.
+          {t('about.commit.body')}
         </p>
       </div>
       <div class="grid gap-3.5 reveal-right">

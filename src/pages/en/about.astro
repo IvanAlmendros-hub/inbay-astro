@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import About from '../../components/About.astro'
+import VisitCTA from '../../components/VisitCTA.astro'
+---
+
+<BaseLayout
+  title="Our story | Pastelería Inbay, Tetuán Madrid"
+  description="Discover the story of Pastelería Inbay: over 22 years of artisan baking in Tetuán, Madrid, founded by Inma and Inés. Come and meet us at Capitán Blanco Argibay, 43."
+>
+  <section class="bg-chocolate pt-16 pb-24 px-6 md:px-10">
+    <div class="max-w-7xl mx-auto">
+      <p class="font-label text-terracotta text-[0.67rem] tracking-[0.28em] uppercase mb-6">Our story</p>
+      <h1 class="font-display text-cream leading-[0.92]" style="font-size:clamp(3rem,6vw,7rem);">
+        22 years doing<br />
+        <em class="text-rose-dust italic">what we love.</em>
+      </h1>
+    </div>
+  </section>
+
+  <About />
+  <VisitCTA />
+</BaseLayout>

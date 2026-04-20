@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import VisitCTA from '../components/VisitCTA.astro'
 import productosRaw from '../data/productos.json'
 
 const productosJson  = JSON.stringify(productosRaw)
@@ -12,10 +13,10 @@ const gradientsJson  = JSON.stringify({
 ---
 
 <BaseLayout
-  title="Buscar | Pastelería Inbay"
-  description="Busca entre todas las especialidades artesanales de Pastelería Inbay: tartas, bollería, panadería y salados."
+  title="Buscar especialidades | Pastelería Inbay"
+  description="Busca entre todas las especialidades artesanales de Pastelería Inbay en Tetuán, Madrid: tartas, bollería, panadería y salados."
 >
-  <section class="bg-chocolate pt-24 pb-24 px-6 md:px-10">
+  <section class="bg-chocolate pt-16 pb-24 px-6 md:px-10">
     <div class="max-w-7xl mx-auto">
       <p class="font-label text-terracotta text-[0.67rem] tracking-[0.28em] uppercase mb-6">Buscar</p>
       <h1 class="font-display text-cream leading-[0.92] mb-10" style="font-size:clamp(3rem,6vw,7rem);">
@@ -38,6 +39,8 @@ const gradientsJson  = JSON.stringify({
       Escribe algo para buscar en nuestro catálogo.
     </p>
   </section>
+
+  <VisitCTA />
 </BaseLayout>
 
 <script define:vars={{ productosJson, gradientsJson }}>

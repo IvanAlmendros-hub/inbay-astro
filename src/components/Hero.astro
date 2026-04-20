@@ -1,12 +1,24 @@
 ---
-const TAGS = ['22 años en Tetuán', 'Obrador artesanal', 'Encargos y celebraciones']
+import OpenStatus from './OpenStatus.astro'
+import { getLangFromUrl, useTranslations } from '../i18n'
+
+const lang = getLangFromUrl(Astro.url)
+const t    = useTranslations(lang)
+
+const TAGS = [t('hero.tag1'), t('hero.tag2'), t('hero.tag3')]
 
 const PREVIEW_PHOTOS = [
-  { src: '/imagenesProductos/Tarta de Nata y Trufa.png',      alt: 'Tarta de Nata y Trufa' },
-  { src: '/imagenesProductos/Palmeritas de chocolate.png',    alt: 'Palmeritas de chocolate' },
-  { src: '/imagenesProductos/Mini berlinesas.png',            alt: 'Mini berlinesas' },
-  { src: '/imagenesProductos/Rosquillas.png',                 alt: 'Rosquillas' },
+  { src: '/imagenesProductos/Tarta de Nata y Trufa.png',   alt: 'Tarta de Nata y Trufa' },
+  { src: '/imagenesProductos/Palmeritas de chocolate.png', alt: 'Palmeritas de chocolate' },
+  { src: '/imagenesProductos/Mini berlinesas.png',         alt: 'Mini berlinesas' },
+  { src: '/imagenesProductos/Rosquillas.png',              alt: 'Rosquillas' },
 ]
+
+const CAT_LABELS = lang === 'en'
+  ? { Tartas: 'Cakes', Bollería: 'Pastries', Panadería: 'Bread', Salados: 'Savoury' }
+  : { Tartas: 'Tartas', Bollería: 'Bollería', Panadería: 'Panadería', Salados: 'Salados' }
+
+const catalogBase = lang === 'en' ? '/en/specialties' : '/especialidades'
 ---
 
 <section class="relative bg-chocolate overflow-hidden">
@@ -22,27 +34,26 @@ const PREVIEW_PHOTOS = [
     22
   </span>
 
-  <div class="max-w-7xl mx-auto px-8 sm:px-14 lg:px-20 grid lg:grid-cols-[1fr_auto] gap-12 items-center py-20 lg:py-24 pt-24 lg:pt-24">
+  <div class="max-w-7xl mx-auto px-8 sm:px-14 lg:px-20 grid lg:grid-cols-[1fr_auto] gap-12 items-center py-20 lg:py-24 pt-20 lg:pt-20">
 
-    <!-- ── Left: text ─────────────────────────────────── -->
+    <!-- Left: text -->
     <div class="relative z-10 max-w-xl">
 
       <p class="hero-item font-label text-terracotta text-[0.67rem] tracking-[0.28em] uppercase mb-7"
          style="animation-delay:0ms">
-        Pastelería artesanal · Tetuán, Madrid · Desde 2002
+        {t('hero.tag')}
       </p>
 
       <h1 class="hero-item font-display text-cream leading-[0.92] mb-7"
           style="font-size:clamp(2.8rem,4.5vw,5.5rem);animation-delay:80ms">
-        Más de 22 años<br />
-        <em class="text-rose-dust italic">endulzando</em><br />
-        Tetuán.
+        {t('hero.h1.line1')}<br />
+        <em class="text-rose-dust italic">{t('hero.h1.em')}</em><br />
+        {t('hero.h1.line3')}
       </h1>
 
       <p class="hero-item text-white/50 text-base leading-relaxed mb-9 max-w-sm font-light"
          style="animation-delay:180ms">
-        Tartas, bollería, panadería y salados elaborados cada mañana
-        en el corazón del barrio.
+        {t('hero.body')}
       </p>
 
       <div class="hero-item flex flex-wrap gap-2 mb-9" style="animation-delay:270ms">
@@ -54,13 +65,15 @@ const PREVIEW_PHOTOS = [
       </div>
 
       <div class="hero-item flex flex-wrap gap-3" style="animation-delay:360ms">
-        <a href="/visitanos"
+        <a href="https://maps.app.goo.gl/GMDvFgaLnnw97igS6"
+           target="_blank"
+           rel="noopener noreferrer"
            class="inline-flex items-center bg-terracotta text-white font-body font-medium text-sm tracking-wide px-6 py-3.5 rounded-full transition-all duration-300 hover:bg-terracotta-light hover:shadow-[0_12px_32px_rgba(196,98,45,0.45)]">
-          Visítanos en Tetuán
+          {t('hero.cta.visit')}
         </a>
-        <a href="/especialidades"
+        <a href={catalogBase}
            class="inline-flex items-center border border-white/[0.2] text-cream/75 font-body font-medium text-sm tracking-wide px-6 py-3.5 rounded-full hover:border-white/[0.38] hover:text-cream hover:bg-white/[0.06] transition-all duration-300">
-          Ver especialidades
+          {t('hero.cta.catalog')}
         </a>
       </div>
 
@@ -74,30 +87,33 @@ const PREVIEW_PHOTOS = [
       </div>
     </div>
 
-    <!-- ── Right: product photo grid ─────────────────── -->
+    <!-- Right: product photo grid -->
     <div class="relative z-10 hidden lg:grid grid-cols-2 gap-3 w-[380px] xl:w-[440px] flex-shrink-0">
-      {PREVIEW_PHOTOS.map((photo, i) => (
-        <a href={`/especialidades?cat=${ i === 0 ? 'Tartas' : i === 1 ? 'Bollería' : i === 2 ? 'Bollería' : 'Bollería' }`}
-           class={`hero-photo-card group relative overflow-hidden rounded-2xl block`}
-           style={`aspect-ratio:1;animation-delay:${300 + i * 80}ms`}>
-          <div class="absolute inset-0"
-               style="background:linear-gradient(160deg,#e8c9a0,#b07040);" />
-          <img src={photo.src}
-               alt={photo.alt}
-               class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.07]"
-               onerror="this.style.opacity='0'" />
-          <div class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-               style="background:linear-gradient(to top,rgba(44,24,16,0.5) 0%,transparent 60%);" />
-        </a>
-      ))}
+      {PREVIEW_PHOTOS.map((photo, i) => {
+        const cats = ['Tartas', 'Bollería', 'Bollería', 'Bollería'] as const
+        return (
+          <a href={`${catalogBase}?cat=${encodeURIComponent(cats[i])}`}
+             class="hero-photo-card group relative overflow-hidden rounded-2xl block"
+             style={`aspect-ratio:1;animation-delay:${300 + i * 80}ms`}>
+            <div class="absolute inset-0"
+                 style="background:linear-gradient(160deg,#e8c9a0,#b07040);" />
+            <img src={photo.src}
+                 alt={photo.alt}
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.07]"
+                 onerror="this.style.opacity='0'" />
+            <div class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                 style="background:linear-gradient(to top,rgba(44,24,16,0.5) 0%,transparent 60%);" />
+          </a>
+        )
+      })}
 
-      <!-- Category badge links overlaid -->
+      <!-- Category badge links -->
       <div class="absolute -left-10 top-1/2 -translate-y-1/2 flex flex-col gap-2">
-        {['Tartas', 'Bollería', 'Panadería', 'Salados'].map((cat, i) => (
-          <a href={`/especialidades?cat=${encodeURIComponent(cat)}`}
+        {(['Tartas', 'Bollería', 'Panadería', 'Salados'] as const).map((cat, i) => (
+          <a href={`${catalogBase}?cat=${encodeURIComponent(cat)}`}
              class="hero-badge font-label text-cream text-[0.58rem] tracking-[0.18em] uppercase bg-chocolate/80 hover:bg-terracotta/80 backdrop-blur-sm px-3 py-1.5 rounded-full transition-colors duration-200 whitespace-nowrap shadow-lg"
              style={`animation-delay:${500 + i * 70}ms`}>
-            {cat}
+            {CAT_LABELS[cat]}
           </a>
         ))}
       </div>
@@ -105,24 +121,13 @@ const PREVIEW_PHOTOS = [
       <!-- Floating info card -->
       <div class="hero-card absolute -bottom-4 -right-4 bg-parchment/95 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-[0_16px_48px_rgba(44,24,16,0.28)]"
            style="animation-delay:700ms">
-        <p class="font-label text-terracotta text-[0.58rem] tracking-[0.2em] uppercase mb-0.5">Abierto hoy</p>
-        <p class="font-display text-chocolate font-semibold text-lg leading-tight">8:30 – 20:00</p>
-        <p class="text-mocha/60 text-[0.65rem] mt-0.5 font-label tracking-wide">Lun – Vie · Tetuán</p>
+        <p class="font-label text-terracotta text-[0.58rem] tracking-[0.2em] uppercase mb-0.5">{t('hero.open.label')}</p>
+        <OpenStatus />
+        <p class="text-mocha/60 text-[0.65rem] mt-0.5 font-label tracking-wide">{t('hero.open.sub')}</p>
       </div>
     </div>
   </div>
 
-  <!-- Mobile: small product strip -->
-  <div class="lg:hidden flex gap-3 px-8 pb-10 overflow-x-auto">
-    {PREVIEW_PHOTOS.slice(0,3).map(photo => (
-      <div class="relative flex-shrink-0 w-28 h-28 rounded-xl overflow-hidden">
-        <div class="absolute inset-0" style="background:linear-gradient(160deg,#e8c9a0,#b07040);" />
-        <img src={photo.src} alt={photo.alt}
-             class="absolute inset-0 w-full h-full object-cover"
-             onerror="this.style.opacity='0'" />
-      </div>
-    ))}
-  </div>
 </section>
 
 <style>
@@ -150,16 +155,8 @@ const PREVIEW_PHOTOS = [
     transform: translateY(20px) scale(0.97);
     animation: heroPhoto 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
   }
-  @keyframes heroReveal {
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes heroFade {
-    to { opacity: 0.55; }
-  }
-  @keyframes heroBadge {
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes heroPhoto {
-    to { opacity: 1; transform: none; }
-  }
+  @keyframes heroReveal { to { opacity: 1; transform: none; } }
+  @keyframes heroFade   { to { opacity: 0.55; } }
+  @keyframes heroBadge  { to { opacity: 1; transform: none; } }
+  @keyframes heroPhoto  { to { opacity: 1; transform: none; } }
 </style>

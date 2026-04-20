@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import VisitCTA from '../../components/VisitCTA.astro'
 import productosRaw from '../../data/productos.json'
 
 interface Producto {
@@ -25,13 +26,13 @@ const gradients: Record<string, string> = {
 ---
 
 <BaseLayout
-  title="Especialidades | Pastelería Inbay"
-  description="Tartas artesanales, bollería fresca, panadería y salados elaborados cada día en el obrador de Pastelería Inbay, Tetuán, Madrid."
+  title="Especialidades artesanales | Pastelería Inbay, Tetuán Madrid"
+  description="Tartas artesanales, bollería fresca, panadería y salados elaborados cada día en el obrador de Pastelería Inbay, Tetuán, Madrid. Ven a probarlos."
 >
   <!-- Hero -->
-  <section class="bg-chocolate pt-24 pb-24 px-6 md:px-10">
+  <section class="bg-chocolate pt-16 pb-24 px-6 md:px-10">
     <div class="max-w-7xl mx-auto">
-      <p class="font-label text-terracotta text-[0.67rem] tracking-[0.28em] uppercase mb-6">Nuestro obrador</p>
+      <p class="font-label text-terracotta text-[0.67rem] tracking-[0.28em] uppercase mb-6">Nuestro obrador · Tetuán, Madrid</p>
       <h1 class="font-display text-cream leading-[0.92]" style="font-size:clamp(3rem,6vw,7rem);">
         Especialidades<br />
         <em class="text-rose-dust italic">artesanales.</em>
@@ -90,6 +91,8 @@ const gradients: Record<string, string> = {
       No hay productos en esta categoría.
     </p>
   </section>
+
+  <VisitCTA />
 </BaseLayout>
 
 <script>

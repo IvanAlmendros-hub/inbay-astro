@@ -1,23 +1,30 @@
 ---
-const NAV = [
-  { label: 'Inicio',           href: '/' },
-  { label: 'Especialidades',   href: '/especialidades' },
-  { label: 'Nuestra historia', href: '/nosotros' },
-  { label: 'Visítanos',        href: '/visitanos' },
-]
+import { getLangFromUrl, useTranslations } from '../i18n'
 
-const ADDRESS = [
-  'Calle Capitán Blanco Argibay, 43',
-  '28029 Madrid',
-  'Lunes a viernes: 8:30–14:30 y 17:00–20:00',
-  'Sábado y domingo: 8:30–14:40',
-]
+const lang = getLangFromUrl(Astro.url)
+const t    = useTranslations(lang)
+
+const NAV = lang === 'en'
+  ? [
+      { label: t('nav.home'),        href: '/en/' },
+      { label: t('nav.specialties'), href: '/en/specialties' },
+      { label: t('nav.about'),       href: '/en/about' },
+      { label: t('nav.visit'),       href: '/en/visit-us' },
+    ]
+  : [
+      { label: t('nav.home'),        href: '/' },
+      { label: t('nav.specialties'), href: '/especialidades' },
+      { label: t('nav.about'),       href: '/nosotros' },
+      { label: t('nav.visit'),       href: '/visitanos' },
+    ]
+
+const ADDRESS = [t('footer.addr1'), t('footer.addr2'), t('footer.addr3'), t('footer.addr4')]
 
 const CONTACT = [
   { label: '+34 915 72 20 17',         href: 'tel:+34915722017' },
   { label: 'pasteleriainbay@gmail.com', href: 'mailto:pasteleriainbay@gmail.com' },
-  { label: 'Instagram',                href: 'https://www.instagram.com/pasteleriainbay/' },
-  { label: 'Facebook',                 href: 'https://www.facebook.com/pasteleriainbay/?locale=es_ES' },
+  { label: 'Instagram',                 href: 'https://www.instagram.com/pasteleriainbay/' },
+  { label: 'Facebook',                  href: 'https://www.facebook.com/pasteleriainbay/?locale=es_ES' },
 ]
 ---
 
@@ -28,21 +35,23 @@ const CONTACT = [
     <div class="max-w-7xl mx-auto px-6 md:px-10 py-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
       <div>
         <p class="font-label text-terracotta text-[0.67rem] tracking-[0.25em] uppercase mb-3">
-          ¿Planeando una celebración?
+          {t('footer.tag')}
         </p>
         <h2 class="font-display text-cream leading-[0.93]" style="font-size:clamp(1.8rem,3vw,3.2rem);">
-          Cuéntanos qué necesitas<br />y lo preparamos juntos.
+          {t('footer.h2.line1')}<br />{t('footer.h2.line2')}
         </h2>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-        <a href="/visitanos"
+        <a href="https://maps.app.goo.gl/GMDvFgaLnnw97igS6"
+           target="_blank"
+           rel="noopener noreferrer"
            class="inline-flex justify-center items-center bg-terracotta hover:bg-terracotta-light text-white font-body font-medium text-sm tracking-wide px-7 py-4 rounded-full hover:shadow-[0_12px_30px_rgba(196,98,45,0.4)] transition-all duration-300">
-          Solicitar información
+          {t('footer.cta1')}
         </a>
         <a href="tel:+34915722017"
            class="inline-flex justify-center items-center font-body font-medium text-sm tracking-wide px-7 py-4 rounded-full transition-all duration-300 border hover:border-white/30 hover:text-cream"
            style="border-color:rgba(255,255,255,0.15);color:rgba(254,250,244,0.75);">
-          Llamar ahora
+          {t('footer.cta2')}
         </a>
       </div>
     </div>
@@ -59,15 +68,14 @@ const CONTACT = [
              class="h-10 w-auto mb-5 opacity-85"
              onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('afterbegin','<p class=&quot;font-display text-cream text-xl font-semibold mb-5&quot;>Inbay</p>')" />
         <p class="text-sm leading-relaxed max-w-[240px]" style="color:rgba(255,255,255,0.38);">
-          Pastelería Inbay es un obrador artesanal de barrio enfocado en producto fresco,
-          celebraciones cercanas y una atención cuidada.
+          {t('footer.brand')}
         </p>
       </div>
 
       <!-- Explora -->
       <div>
         <h3 class="font-label text-[0.62rem] tracking-[0.22em] uppercase mb-5"
-            style="color:rgba(255,255,255,0.35);">Explora</h3>
+            style="color:rgba(255,255,255,0.35);">{t('footer.explore')}</h3>
         <ul class="grid gap-2.5">
           {NAV.map(({ label, href }) => (
             <li>
@@ -84,9 +92,9 @@ const CONTACT = [
       <!-- Visítanos -->
       <div>
         <h3 class="font-label text-[0.62rem] tracking-[0.22em] uppercase mb-5"
-            style="color:rgba(255,255,255,0.35);">Visítanos</h3>
+            style="color:rgba(255,255,255,0.35);">{t('footer.visit')}</h3>
         <ul class="grid gap-2">
-          {ADDRESS.map((line) => (
+          {ADDRESS.map(line => (
             <li class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.38);">{line}</li>
           ))}
         </ul>
@@ -95,7 +103,7 @@ const CONTACT = [
       <!-- Contacto -->
       <div>
         <h3 class="font-label text-[0.62rem] tracking-[0.22em] uppercase mb-5"
-            style="color:rgba(255,255,255,0.35);">Contacto</h3>
+            style="color:rgba(255,255,255,0.35);">{t('footer.contact')}</h3>
         <ul class="grid gap-2.5">
           {CONTACT.map(({ label, href }) => (
             <li>
@@ -116,10 +124,10 @@ const CONTACT = [
     <div class="border-t pt-6 flex flex-col sm:flex-row justify-between gap-2"
          style="border-color:rgba(255,255,255,0.07);">
       <span class="font-label text-xs tracking-wide" style="color:rgba(255,255,255,0.22);">
-        Copyright 2026 Pastelería Inbay. Todos los derechos reservados.
+        {t('footer.copyright')}
       </span>
       <span class="font-label text-xs tracking-wide" style="color:rgba(255,255,255,0.15);">
-        Obrador artesanal en Tetuán, Madrid.
+        {t('footer.artisan')}
       </span>
     </div>
   </div>

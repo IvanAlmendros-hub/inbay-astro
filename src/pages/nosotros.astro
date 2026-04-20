@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import About from '../components/About.astro'
+import VisitCTA from '../components/VisitCTA.astro'
 ---
 
 <BaseLayout
   title="Nuestra historia | Pastelería Inbay"
-  description="Conoce la historia de Pastelería Inbay: más de 22 años de obrador artesanal en Tetuán, Madrid, fundado por Inma e Inés."
+  description="Conoce la historia de Pastelería Inbay: más de 22 años de obrador artesanal en Tetuán, Madrid, fundado por Inma e Inés. Visítanos en Capitán Blanco Argibay, 43."
 >
-  <!-- Page hero -->
-  <section class="bg-chocolate pt-24 pb-24 px-6 md:px-10">
+  <section class="bg-chocolate pt-16 pb-24 px-6 md:px-10">
     <div class="max-w-7xl mx-auto">
       <p class="font-label text-terracotta text-[0.67rem] tracking-[0.28em] uppercase mb-6">Nuestra historia</p>
       <h1 class="font-display text-cream leading-[0.92]" style="font-size:clamp(3rem,6vw,7rem);">
@@ -19,4 +19,5 @@ import About from '../components/About.astro'
   </section>
 
   <About />
+  <VisitCTA />
 </BaseLayout>
